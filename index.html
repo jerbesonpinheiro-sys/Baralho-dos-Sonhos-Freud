@@ -18,6 +18,14 @@ section{padding:60px 0}
 h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.3;letter-spacing:0}
 .gold{color:var(--gold2)}.center{text-align:center}
 .announce{position:sticky;top:0;z-index:100;background:var(--red);text-align:center;font-size:15px;font-weight:900;letter-spacing:.03em;padding:10px 14px}
+.announce.cd{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border-bottom:2px solid #a51515}
+.cd-l{font-weight:900;font-size:17px;letter-spacing:.02em;margin-right:6px;white-space:nowrap}
+.cd-short{display:none}
+.cd-b{background:#fff;color:#1b1409;border-radius:6px;min-width:52px;padding:3px 6px 2px;display:flex;flex-direction:column;align-items:center;line-height:1}
+.cd-b b{font-size:24px;font-weight:900}
+.cd-b small{font-size:9px;font-weight:900;color:#DC2626;letter-spacing:.05em;margin-top:2px}
+.announce.cd i{font-style:normal;font-weight:900;color:#FFE48A;font-size:20px}
+@media(max-width:720px){.cd-full{display:none}.cd-short{display:inline}.cd-l{font-size:12.5px;margin-right:2px}.announce.cd{gap:4px;padding:7px 6px}.cd-b{min-width:40px;padding:3px 4px 2px}.cd-b b{font-size:19px}.cd-b small{font-size:8px}.announce.cd i{font-size:15px}}
 .eyebrow{display:block;font-size:14.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:900;margin-bottom:12px}
 .h2{font-size:clamp(25px,4.6vw,36px)}
 .lead{font-size:18px;color:var(--gray);max-width:600px;margin:14px auto 0}
@@ -77,6 +85,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.3;letter-spacing
 .fecho{margin-top:14px;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;background:rgba(212,174,106,.07);font-size:17.5px;font-weight:600}
 /* duas formas */
 .dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.dual.tri{grid-template-columns:repeat(3,1fr)}
+.eyebrow.center{text-align:center}
 .uso{background:var(--surface);border:1px solid var(--stroke);border-radius:16px;padding:22px}
 .uso .uh{display:flex;gap:12px;align-items:center;margin-bottom:14px}
 .uso .un{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:rgba(212,174,106,.14);border:1px solid rgba(212,174,106,.5);color:var(--gold2);font-family:var(--serif);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
@@ -91,6 +101,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.3;letter-spacing
 .btag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:900;color:var(--gold2);background:rgba(212,174,106,.1);border:1px solid rgba(212,174,106,.4);padding:3px 10px;border-radius:100px;margin-bottom:7px}
 .bcard h3{font-size:17px;margin-bottom:5px}
 .bcard p{font-size:16px;color:var(--gray);line-height:1.45;margin-bottom:8px}
+.bcard.b5{grid-column:1/-1;border:1.5px solid var(--gold);background:linear-gradient(135deg,#1a2747,#141E36)}
 .val{font-size:15px;font-weight:900}.val s{color:var(--gray);font-weight:600;margin-right:6px}.val span{color:var(--green)}
 /* preco */
 .badge-red{display:inline-flex;background:var(--red);color:#fff;font-weight:900;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:8px 20px;border-radius:100px;margin-bottom:14px}
@@ -182,12 +193,13 @@ footer{border-top:1px solid var(--stroke);padding:32px 20px 96px;text-align:cent
 footer img{width:48px;margin:0 auto 10px}
 .zap{position:fixed;right:16px;bottom:18px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .zap svg{width:32px;height:32px;fill:#fff}
-@media(max-width:720px){.announce{font-size:13px;padding:9px 10px}.dual,.bgrid{grid-template-columns:1fr}section{padding:50px 0}}
+@media(max-width:720px){.dual.tri{grid-template-columns:1fr}.announce{font-size:13px;padding:9px 10px}.dual,.bgrid{grid-template-columns:1fr}section{padding:50px 0}}
 @media(prefers-reduced-motion:reduce){.belt,.cta{animation:none}}
 </style><script src="imagens.js" defer></script>
 </head><body>
 
-<div class="announce">🔥 PREÇO DE LANÇAMENTO + 4 BÔNUS GRÁTIS</div>
+<div class="announce cd" id="cd"><span class="cd-l">⚠️ <span class="cd-full">ESTA OFERTA ENCERRA EM</span><span class="cd-short">ENCERRA EM</span></span>
+<span class="cd-b"><b id="cd-d">00</b><small>DIAS</small></span><i>:</i><span class="cd-b"><b id="cd-h">00</b><small>HORAS</small></span><i>:</i><span class="cd-b"><b id="cd-m">00</b><small>MIN</small></span><i>:</i><span class="cd-b"><b id="cd-s">00</b><small>SEG</small></span></div>
 
 <!-- 1 HERO -->
 <section class="hero"><div class="wrap">
@@ -201,18 +213,49 @@ footer img{width:48px;margin:0 auto 10px}
 <li><span class="ck">✓</span><span>Parar de achar que o sonho <b>é um aviso</b></span></li>
 <li><span class="ck">✓</span><span>Quebrar o sonho que <b>se repete há anos</b></span></li>
 <li><span class="ck">✓</span><span>Ler qualquer sonho <b>em 10 minutos</b>, ao acordar</span></li>
+<li><span class="ck">✓</span><span>Usar <b>em você, nos seus atendimentos e no seu estudo</b> de psicanálise</span></li>
 <li><span class="ck">✓</span><span>Usar <b>no celular ou impresso</b></span></li>
 </ul>
 <a class="cta" href="#oferta">Quero o meu baralho →</a>
 <p class="cta-sub">🔒 Compra segura · ⚡ Acesso imediato · Garantia de 7 dias</p>
 </div></section>
 
+<!-- 3 TEMAS -->
+<section style="background:var(--bg2)"><div class="wrap center">
+<span class="eyebrow">O QUE TEM DENTRO</span>
+<h2 class="h2">Os sonhos que você não conta <span class="gold">estão aqui</span></h2>
+
+<div class="tema"><h3>AMOR, DESEJO E CULPA</h3><p>O ex, a traição, quem você não devia desejar.</p>
+<div class="carousel"><div class="track"><img data-img="10f" alt="" width="240" height="411"><img data-img="04f" alt="" width="240" height="411"><img data-img="08f" alt="" width="240" height="411"><img data-img="14f" alt="" width="240" height="411"><img data-img="44f" alt="" width="240" height="411"><img data-img="45f" alt="" width="240" height="411"></div><div class="nav"><button aria-label="Anterior">‹</button><button aria-label="Próxima">›</button></div></div></div>
+
+<div class="tema"><h3>MORTE, PERDA E SAUDADE</h3><p>O alívio que dá culpa. O falecido que volta bravo.</p>
+<div class="carousel"><div class="track"><img data-img="05f" alt="" width="240" height="411"><img data-img="21f" alt="" width="240" height="411"><img data-img="09f" alt="" width="240" height="411"><img data-img="20f" alt="" width="240" height="411"><img data-img="06f" alt="" width="240" height="411"><img data-img="43f" alt="" width="240" height="411"></div><div class="nav"><button aria-label="Anterior">‹</button><button aria-label="Próxima">›</button></div></div></div>
+
+<div class="tema"><h3>MEDO E SONHOS QUE VOLTAM</h3><p>O mesmo rosto, a mesma cena, noite após noite.</p>
+<div class="carousel"><div class="track"><img data-img="15f" alt="" width="240" height="411"><img data-img="28f" alt="" width="240" height="411"><img data-img="36f" alt="" width="240" height="411"><img data-img="47f" alt="" width="240" height="411"><img data-img="53f" alt="" width="240" height="411"><img data-img="39f" alt="" width="240" height="411"></div><div class="nav"><button aria-label="Anterior">‹</button><button aria-label="Próxima">›</button></div></div></div>
+
+<p class="nota">Material de estudo e autoconhecimento. Não substitui terapia.</p>
+</div></section>
+
+<!-- 4 AS 3 CHAVES -->
+<section><div class="narrow center">
+<span class="eyebrow">O MÉTODO</span>
+<h2 class="h2">Dicionário de sonhos chuta. <span class="gold">Freud lê a sua história.</span></h2>
+<p class="lead">Em 3 chaves, o sonho começa a falar:</p>
+<div class="chaves">
+<div class="chave"><img data-img="47f" alt="" width="84" height="144"><div><small>1ª CHAVE · CENA</small><h3>O que apareceu</h3><p>Puxe a carta do seu sonho.</p></div></div>
+<div class="chave"><img data-img="59f" alt="" width="84" height="144"><div><small>2ª CHAVE · DISFARCE</small><h3>Como ele te enganou</h3><p>Veja o truque que o sonho usou.</p></div></div>
+<div class="chave"><img data-img="74f" alt="" width="84" height="144"><div><small>3ª CHAVE · RAIZ</small><h3>De onde ele veio</h3><p>Ache a origem: um desejo, uma culpa, uma saudade.</p></div></div>
+</div>
+<div class="fecho">No fim, você escreve <b class="gold">o recado do sonho em uma linha</b>.</div>
+</div></section>
+
 <!-- 2 VOCE ESTA VENDO O QUE VAI RECEBER -->
-<section style="padding-top:44px"><div class="narrow center">
+<section style="background:var(--bg2)"><div class="narrow center">
 <span class="eyebrow">SEM SURPRESA</span>
 <h2 class="h2">Você está vendo <span class="gold">exatamente</span> o que vai receber</h2>
 <p class="lead">O livro de 1900 de Freud virou 130 cartas como estas, frente e verso.</p>
-<div class="chips"><span><b>130</b> cartas</span><span><b>6</b> naipes</span><span><b>3</b> Chaves de Freud</span><span><b>4</b> bônus</span></div>
+<div class="chips"><span><b>130</b> cartas</span><span><b>6</b> naipes</span><span><b>3</b> Chaves de Freud</span><span><b>5</b> bônus</span></div>
 <div class="cmp-wrap">
 <h3 class="cmp-t">O mesmo Freud. Um você lê.<br><span class="gold">O outro você entende só de olhar.</span></h3>
 <p class="cmp-s">Arraste a seta e compare o livro com a carta.</p>
@@ -252,65 +295,41 @@ footer img{width:48px;margin:0 auto 10px}
 <div class="belt-wrap"><div class="belt"><img data-img="10f" alt="" width="170" height="291"><img data-img="10v" alt="" width="170" height="291"><img data-img="44f" alt="" width="170" height="291"><img data-img="44v" alt="" width="170" height="291"><img data-img="59f" alt="" width="170" height="291"><img data-img="59v" alt="" width="170" height="291"><img data-img="74f" alt="" width="170" height="291"><img data-img="74v" alt="" width="170" height="291"><img data-img="90f" alt="" width="170" height="291"><img data-img="90v" alt="" width="170" height="291"><img data-img="112f" alt="" width="170" height="291"><img data-img="113v" alt="" width="170" height="291"><img data-img="125f" alt="" width="170" height="291"><img data-img="01v" alt="" width="170" height="291"><img data-img="05f" alt="" width="170" height="291"><img data-img="47v" alt="" width="170" height="291"><img data-img="10f" alt="" width="170" height="291"><img data-img="10v" alt="" width="170" height="291"><img data-img="44f" alt="" width="170" height="291"><img data-img="44v" alt="" width="170" height="291"><img data-img="59f" alt="" width="170" height="291"><img data-img="59v" alt="" width="170" height="291"><img data-img="74f" alt="" width="170" height="291"><img data-img="74v" alt="" width="170" height="291"><img data-img="90f" alt="" width="170" height="291"><img data-img="90v" alt="" width="170" height="291"><img data-img="112f" alt="" width="170" height="291"><img data-img="113v" alt="" width="170" height="291"><img data-img="125f" alt="" width="170" height="291"><img data-img="01v" alt="" width="170" height="291"><img data-img="05f" alt="" width="170" height="291"><img data-img="47v" alt="" width="170" height="291"></div></div>
 <div class="narrow">
 <!-- FOTOS REAIS: guardadas em secao_fotos_reais_guardada.html -->
-</div></section>
-
-<!-- 3 TEMAS -->
-<section style="background:var(--bg2)"><div class="wrap center">
-<span class="eyebrow">O QUE TEM DENTRO</span>
-<h2 class="h2">Os sonhos que você não conta <span class="gold">estão aqui</span></h2>
-
-<div class="tema"><h3>AMOR, DESEJO E CULPA</h3><p>O ex, a traição, quem você não devia desejar.</p>
-<div class="carousel"><div class="track"><img data-img="10f" alt="" width="240" height="411"><img data-img="04f" alt="" width="240" height="411"><img data-img="08f" alt="" width="240" height="411"><img data-img="14f" alt="" width="240" height="411"><img data-img="44f" alt="" width="240" height="411"><img data-img="45f" alt="" width="240" height="411"></div><div class="nav"><button aria-label="Anterior">‹</button><button aria-label="Próxima">›</button></div></div></div>
-
-<div class="tema"><h3>MORTE, PERDA E SAUDADE</h3><p>O alívio que dá culpa. O falecido que volta bravo.</p>
-<div class="carousel"><div class="track"><img data-img="05f" alt="" width="240" height="411"><img data-img="21f" alt="" width="240" height="411"><img data-img="09f" alt="" width="240" height="411"><img data-img="20f" alt="" width="240" height="411"><img data-img="06f" alt="" width="240" height="411"><img data-img="43f" alt="" width="240" height="411"></div><div class="nav"><button aria-label="Anterior">‹</button><button aria-label="Próxima">›</button></div></div></div>
-
-<div class="tema"><h3>MEDO E SONHOS QUE VOLTAM</h3><p>O mesmo rosto, a mesma cena, noite após noite.</p>
-<div class="carousel"><div class="track"><img data-img="15f" alt="" width="240" height="411"><img data-img="28f" alt="" width="240" height="411"><img data-img="36f" alt="" width="240" height="411"><img data-img="47f" alt="" width="240" height="411"><img data-img="53f" alt="" width="240" height="411"><img data-img="39f" alt="" width="240" height="411"></div><div class="nav"><button aria-label="Anterior">‹</button><button aria-label="Próxima">›</button></div></div></div>
-
-<p class="nota">Material de estudo e autoconhecimento. Não substitui terapia.</p>
-</div></section>
-
-<!-- 4 AS 3 CHAVES -->
-<section><div class="narrow center">
-<span class="eyebrow">O MÉTODO</span>
-<h2 class="h2">Dicionário de sonhos chuta. <span class="gold">Freud lê a sua história.</span></h2>
-<p class="lead">Em 3 chaves, o sonho começa a falar:</p>
-<div class="chaves">
-<div class="chave"><img data-img="47f" alt="" width="84" height="144"><div><small>1ª CHAVE · CENA</small><h3>O que apareceu</h3><p>Puxe a carta do seu sonho.</p></div></div>
-<div class="chave"><img data-img="59f" alt="" width="84" height="144"><div><small>2ª CHAVE · DISFARCE</small><h3>Como ele te enganou</h3><p>Veja o truque que o sonho usou.</p></div></div>
-<div class="chave"><img data-img="74f" alt="" width="84" height="144"><div><small>3ª CHAVE · RAIZ</small><h3>De onde ele veio</h3><p>Ache a origem: um desejo, uma culpa, uma saudade.</p></div></div>
-</div>
-<div class="fecho">No fim, você escreve <b class="gold">o recado do sonho em uma linha</b>.</div>
+<div style="margin-top:34px"><a class="cta" href="#oferta">Quero o meu baralho →</a><p class="cta-sub">Preço de lançamento até 31/12 · 5 bônus grátis</p></div>
 </div></section>
 
 <!-- 5 DEPOIMENTOS: guardada em secao_depoimentos_guardada.html, volta quando houver prints reais -->
 
-<!-- 6 DUAS FORMAS -->
+<!-- 6 TRES FORMAS DE USAR -->
 <section><div class="wrap">
-<h2 class="h2 center">Duas formas de usar <span class="gold">este baralho</span></h2>
-<div class="dual">
-<div class="uso"><div class="uh"><div class="un">1</div><h3>Para os seus sonhos</h3></div>
+<span class="eyebrow center">UM BARALHO, TRÊS USOS</span>
+<h2 class="h2 center">Use em você, nos seus atendimentos <span class="gold">e no seu estudo</span></h2>
+<div class="dual tri">
+<div class="uso"><div class="uh"><div class="un">1</div><h3>Em você</h3></div>
 <ul><li><i>✓</i>Pare de passar o dia mal por causa de um sonho</li><li><i>✓</i>Descubra por que o mesmo sonho volta</li><li><i>✓</i>Leia o sonho que nunca teve coragem de contar</li></ul></div>
-<div class="uso"><div class="uh"><div class="un">2</div><h3>Para quem estuda psicanálise</h3></div>
-<ul><li><i>✓</i>Veja a teoria dos sonhos de Freud na prática</li><li><i>✓</i>Use em grupos de estudo sobre Freud</li><li><i>✓</i>Consulte o livro de 1900 em segundos</li></ul></div>
+<div class="uso"><div class="uh"><div class="un">2</div><h3>Nos seus atendimentos</h3></div>
+<ul><li><i>✓</i>Ajude o paciente a contar o sonho que ele tem vergonha de dizer</li><li><i>✓</i>Use as cartas PERGUNTA para abrir a associação livre</li><li><i>✓</i>Explique o método de Freud de forma visual, sem jargão</li></ul></div>
+<div class="uso"><div class="uh"><div class="un">3</div><h3>No seu estudo</h3></div>
+<ul><li><i>✓</i>Veja a teoria dos sonhos de Freud funcionando na prática</li><li><i>✓</i>Consulte o livro de 1900 em segundos, carta por carta</li><li><i>✓</i>Leve para grupos de estudo e supervisão</li></ul></div>
 </div>
+<p class="nota" style="text-align:center">Nos atendimentos, o baralho é um material de apoio. Ele não substitui a sua formação nem a escuta clínica.</p>
 </div></section>
 
 <!-- 7 BONUS -->
 <section style="background:var(--bg2)"><div class="wrap">
-<div class="center"><span class="eyebrow">INCLUSOS GRATUITAMENTE</span><h2 class="h2">4 bônus que vão <span class="gold">junto</span></h2></div>
+<div class="center"><span class="eyebrow">INCLUSOS GRATUITAMENTE</span><h2 class="h2">5 bônus que vão <span class="gold">junto</span></h2></div>
 <div class="bgrid">
 <div class="bcard"><img class="bimg" data-img="bonus1" alt="Capa do bônus 1" width="124" height="186"><div><span class="btag">BÔNUS #1</span><h3>Sonho Ruim Não É Sentença</h3><p>Para quem acorda com medo de que o sonho seja um aviso.</p><div class="val"><s>R$ 37</s><span>GRÁTIS</span></div></div></div>
 <div class="bcard"><img class="bimg" data-img="bonus2" alt="Capa do bônus 2" width="124" height="186"><div><span class="btag">BÔNUS #2</span><h3>As 7 Noites da Lembrança</h3><p>Para quem diz “eu não lembro dos meus sonhos”.</p><div class="val"><s>R$ 27</s><span>GRÁTIS</span></div></div></div>
 <div class="bcard"><img class="bimg" data-img="bonus3" alt="Capa do bônus 3" width="124" height="186"><div><span class="btag">BÔNUS #3</span><h3>7 Sonhos Decifrados na Sua Frente</h3><p>7 leituras completas para você copiar o caminho.</p><div class="val"><s>R$ 47</s><span>GRÁTIS</span></div></div></div>
 <div class="bcard"><img class="bimg" data-img="bonus4" alt="Capa do bônus 4" width="124" height="186"><div><span class="btag">BÔNUS #4</span><h3>O Baralho no Bolso</h3><p>As 130 cartas no celular, sem imprimir nada.</p><div class="val"><s>R$ 27</s><span>GRÁTIS</span></div></div></div>
+<div class="bcard b5"><img class="bimg" data-img="bonus5" alt="Capa do bônus 5, O Livro das Chaves" width="124" height="176"><div><span class="btag">BÔNUS #5 · NOVO</span><h3>O Livro das Chaves</h3><p>As 130 cartas explicadas a fundo, uma por uma, com o capítulo do livro de Freud de onde cada uma vem.</p><div class="val"><s>R$ 47</s><span>GRÁTIS</span></div></div></div>
 </div>
 </div></section>
 
 <!-- 8 PRECO -->
 <section id="oferta"><div class="wrap center">
-<span class="badge-red">🔥 Preço de lançamento</span>
+<span class="badge-red">🔥 Preço de lançamento até 31/12</span>
 <h2 class="h2">Leve o baralho completo <span class="gold">hoje</span></h2>
 <div class="pcard">
 <div class="ptag">OFERTA ÚNICA</div>
@@ -328,11 +347,12 @@ footer img{width:48px;margin:0 auto 10px}
 <li><span class="g">🎁</span>Bônus #2 · As 7 Noites da Lembrança</li>
 <li><span class="g">🎁</span>Bônus #3 · 7 Sonhos Decifrados</li>
 <li><span class="g">🎁</span>Bônus #4 · O Baralho no Bolso</li>
+<li><span class="g">🎁</span>Bônus #5 · O Livro das Chaves (84 páginas)</li>
 </ul>
-<div class="pde">De <b>R$ 235</b> por apenas:</div>
+<div class="pde">De <b>R$ 282</b> por apenas:</div>
 <div class="pval">R$ 37</div>
 <div class="pparc">pagamento único · ou parcelado no cartão</div>
-<div class="pecon">Você economiza R$ 198</div>
+<div class="pecon">Você economiza R$ 245</div>
 <div class="pagto"><img data-img="pagamento" alt="Formas de pagamento: cartões, PayPal e boleto. Compra segura pela Hotmart" width="1000" height="300"></div>
 <a class="cta" href="https://pay.hotmart.com/I109053074G?checkoutMode=10">Quero o baralho completo →</a>
 </div>
@@ -356,6 +376,8 @@ footer img{width:48px;margin:0 auto 10px}
 <h2 class="h2 center">Perguntas frequentes</h2>
 <div class="faq">
 <details><summary>Preciso saber psicanálise?</summary><p>Não. Tudo foi escrito com palavras simples.</p></details>
+<details><summary>Posso usar com os meus pacientes?</summary><p>Sim, como material de apoio nos atendimentos: para ajudar o paciente a contar o sonho e para abrir a associação livre com as cartas PERGUNTA. O baralho não substitui a sua formação nem a escuta clínica.</p></details>
+<details><summary>As cartas não são resumidas demais?</summary><p>As cartas são curtas de propósito, para a leitura caber em 10 minutos. Para quem quer ir fundo, o bônus O Livro das Chaves explica cada uma das 130 cartas, com o capítulo do livro de Freud de onde ela vem.</p></details>
 <details><summary>Preciso de impressora?</summary><p>Não. Dá para usar tudo no celular. Imprimir é opcional.</p></details>
 <details><summary>É adivinhação ou tarô?</summary><p>Não. É o método de Freud. Não prevê o futuro: mostra o que você já sente.</p></details>
 <details><summary>E se eu não lembrar dos meus sonhos?</summary><p>O bônus As 7 Noites da Lembrança foi feito para isso.</p></details>
@@ -395,5 +417,10 @@ document.querySelectorAll('.cmp').forEach(function(c){var r=c.querySelector('.cm
   c.addEventListener('pointermove',function(e){if(drag)pos(e)});
   ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){drag=false})});
   r.addEventListener('input',function(){setv(+r.value)});setv(50);});
+(function(){var fim=new Date('2026-12-31T23:59:59-03:00').getTime(),el=document.getElementById('cd');if(!el)return;
+function z(n){return (n<10?'0':'')+n}
+function tick(){var r=fim-Date.now();if(r<=0){el.innerHTML='🔥 PREÇO DE LANÇAMENTO + 5 BÔNUS GRÁTIS';el.className='announce';return}
+var s=Math.floor(r/1000);document.getElementById('cd-d').textContent=z(Math.floor(s/86400));document.getElementById('cd-h').textContent=z(Math.floor(s%86400/3600));
+document.getElementById('cd-m').textContent=z(Math.floor(s%3600/60));document.getElementById('cd-s').textContent=z(s%60);setTimeout(tick,1000)}tick()})();
 </script>
 </body></html>
